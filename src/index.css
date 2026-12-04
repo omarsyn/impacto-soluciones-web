@@ -125,11 +125,11 @@ html {
 .hero-inner {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 6.5rem 3rem 5rem;
+  padding: 5rem 3rem 5rem;
   display: grid;
-  grid-template-columns: 1.4fr 0.6fr;
+  grid-template-columns: 1.25fr 0.75fr;
   gap: 4rem;
-  align-items: end;
+  align-items: start;
 }
 
 .hero-brand-line {
@@ -158,6 +158,23 @@ html {
   letter-spacing: -0.04em;
   line-height: 1.04;
   color: var(--ink);
+}
+
+.hero-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  margin-bottom: 1.75rem;
+  overflow: hidden;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
 }
 
 .hero-right p {

@@ -135,6 +135,13 @@ export default function App() {
             </div>
 
             <div className="hero-right">
+              <div className="hero-media">
+                <img
+                  src="/hero-impermeabilizacion.jpeg"
+                  alt="Aplicación profesional de impermeabilizante — Impacto Soluciones"
+                />
+              </div>
+
               <p>
                 Ejecutamos proyectos de impermeabilización, mantenimiento, obra
                 civil e infraestructura especializada para hogares, comercios e
