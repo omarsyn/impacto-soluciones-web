@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const API = (import.meta.env.VITE_BACKEND_URL || "").replace(/\/$/, "");
 // Valores de respaldo; el precio vigente se pide al servidor.
 const PRECIO_INICIAL = 168;
 const GARANTIA_INICIAL = 5;

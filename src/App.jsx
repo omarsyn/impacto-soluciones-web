@@ -116,10 +116,10 @@ export default function App() {
           </a>
 
           <div className="nav-actions">
-            {import.meta.env.VITE_API_URL && (
+            {import.meta.env.VITE_BACKEND_URL && (
               <a
                 className="admin-link"
-                href={`${import.meta.env.VITE_API_URL.replace(/\/$/, "")}/admin`}
+                href={`${import.meta.env.VITE_BACKEND_URL.replace(/\/$/, "")}/admin`}
                 aria-label="Acceso de administrador"
                 title="Acceso de administrador"
               >

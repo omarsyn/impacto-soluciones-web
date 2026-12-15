@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const API = (import.meta.env.VITE_BACKEND_URL || "").replace(/\/$/, "");
 
 const CANALES = [["whatsapp", "WhatsApp"], ["llamada", "Llamada"], ["correo", "Correo"]];
 const TIPOS = [["casa", "Casa"], ["local", "Local"], ["edificio", "Edificio"], ["nave_industrial", "Nave industrial"]];
@@ -53,7 +53,7 @@ export default function FormularioCotizacion({ servicio, metros, onCerrar }) {
 
     setEstado("enviando");
     try {
-      if (!API) throw new Error("Falta configurar VITE_API_URL");
+      if (!API) throw new Error("Falta configurar VITE_BACKEND_URL");
       const res = await fetch(`${API}/api/cotizaciones`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
