@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Cotizador from "./Cotizador.jsx";
+import FormularioCotizacion from "./FormularioCotizacion.jsx";
 
 const SERVICIOS = [
   {
@@ -60,33 +62,39 @@ const SERVICIOS = [
   },
 ];
 
+// Contacto directo. Para cambiar el número, edita estas dos líneas.
+const WHATSAPP_NUMERO = "524423538554";
+const TELEFONO_VISIBLE = "442 353 8554";
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(
+  "Hola, me gustaría solicitar información sobre sus servicios.",
+)}`;
+
+const IconoWhatsApp = () => (
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+    <path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.2 15.04l-.3-.18-3.1.89.9-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 4.1c-.2 0-.5.07-.76.35-.26.28-1 1-1 2.4s1.03 2.8 1.17 3c.15.2 2 3.2 4.95 4.35 2.45.97 2.95.78 3.47.73.53-.05 1.7-.7 1.94-1.37.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.56-.34-.3-.15-1.7-.84-1.97-.94-.26-.1-.46-.15-.65.15-.2.3-.75.94-.92 1.13-.17.2-.34.22-.63.07-.3-.15-1.25-.46-2.37-1.46-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.65-1.6-.9-2.18-.23-.56-.47-.48-.65-.49Z" />
+  </svg>
+);
+
 export default function App() {
   const [activoId, setActivoId] = useState("impermeabilizacion");
   const [modalServicio, setModalServicio] = useState(null);
-  const [enviado, setEnviado] = useState(false);
-  const [form, setForm] = useState({
-    nombre: "",
-    telefono: "",
-    correo: "",
-    detalles: "",
-  });
+  const [metros, setMetros] = useState("");
 
   const servicioActivo =
     SERVICIOS.find((s) => s.id === activoId) || SERVICIOS[0];
 
-  const abrirModal = (servicio) => {
+  const abrirModal = (servicio, m2 = "") => {
+    setMetros(m2);
     setModalServicio(servicio);
-    setEnviado(false);
   };
 
-  const cerrarModal = () => {
-    setModalServicio(null);
-  };
+  const cerrarModal = () => setModalServicio(null);
 
-  const manejarEnvio = (e) => {
-    e.preventDefault();
-    setEnviado(true);
-  };
+  useEffect(() => {
+    const alPresionar = (e) => e.key === "Escape" && setModalServicio(null);
+    window.addEventListener("keydown", alPresionar);
+    return () => window.removeEventListener("keydown", alPresionar);
+  }, []);
 
   const seleccionarDesdeBarra = (id) => {
     setActivoId(id);
@@ -108,6 +116,32 @@ export default function App() {
           </a>
 
           <div className="nav-actions">
+            {import.meta.env.VITE_API_URL && (
+              <a
+                className="admin-link"
+                href={`${import.meta.env.VITE_API_URL.replace(/\/$/, "")}/admin`}
+                aria-label="Acceso de administrador"
+                title="Acceso de administrador"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+                </svg>
+              </a>
+            )}
+            <a
+              href={WHATSAPP_URL}
+              className="nav-phone"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Escribir por WhatsApp al ${TELEFONO_VISIBLE}`}
+            >
+              <IconoWhatsApp />
+              <span>{TELEFONO_VISIBLE}</span>
+            </a>
+            <a href="#cotizador" className="nav-link">
+              Cotizador
+            </a>
             <a href="#servicios" className="nav-link">
               Nuestros Servicios
             </a>
@@ -180,6 +214,8 @@ export default function App() {
           </div>
         </section>
 
+        <Cotizador onSolicitar={(m2) => abrirModal(SERVICIOS[0], m2)} />
+
         {/* SECCIÓN: NUESTROS SERVICIOS (Índice Interactivo + Visor Técnico) */}
         <section id="servicios" className="services-section">
           <div className="services-intro">
@@ -200,6 +236,8 @@ export default function App() {
                     key={item.id}
                     className={`index-row ${esActivo ? "active" : ""}`}
                     onClick={() => setActivoId(item.id)}
+                    tabIndex={0}
+                    onKeyDown={(e) => e.key === "Enter" && setActivoId(item.id)}
                   >
                     <div className="index-row-header">
                       <div className="index-title-group">
@@ -298,13 +336,27 @@ export default function App() {
             © {new Date().getFullYear()} Impacto Soluciones. Todos los derechos
             reservados.
           </span>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="footer-phone">
+            WhatsApp: {TELEFONO_VISIBLE}
+          </a>
         </div>
       </footer>
 
+      <a
+        href={WHATSAPP_URL}
+        className="whatsapp-flotante"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Escribir por WhatsApp"
+      >
+        <IconoWhatsApp />
+        <span>WhatsApp</span>
+      </a>
+
       {/* Modal de contacto */}
       {modalServicio && (
-        <div className="modal-backdrop" onClick={cerrarModal}>
-          <div className="modal-window" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-backdrop">
+          <div className="modal-window" role="dialog" aria-modal="true">
             <div className="modal-header">
               <div>
                 <span className="specialty-marker">
@@ -322,85 +374,11 @@ export default function App() {
               </button>
             </div>
 
-            {enviado ? (
-              <div>
-                <p
-                  style={{
-                    color: "var(--muted)",
-                    lineHeight: 1.65,
-                    marginBottom: "1.75rem",
-                  }}
-                >
-                  Hemos recibido tu solicitud para{" "}
-                  <strong style={{ color: "var(--ink)" }}>
-                    {modalServicio.titulo}
-                  </strong>
-                  . Un asesor técnico de Impacto Soluciones te contactará a la
-                  brevedad.
-                </p>
-                <button
-                  type="button"
-                  className="btn-square btn-navy"
-                  style={{ width: "100%" }}
-                  onClick={cerrarModal}
-                >
-                  Cerrar
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={manejarEnvio}>
-                <div className="form-field">
-                  <label>Nombre completo o empresa</label>
-                  <input
-                    type="text"
-                    required
-                    value={form.nombre}
-                    onChange={(e) =>
-                      setForm({ ...form, nombre: e.target.value })
-                    }
-                  />
-                </div>
-                <div className="form-field">
-                  <label>Teléfono / WhatsApp</label>
-                  <input
-                    type="tel"
-                    required
-                    value={form.telefono}
-                    onChange={(e) =>
-                      setForm({ ...form, telefono: e.target.value })
-                    }
-                  />
-                </div>
-                <div className="form-field">
-                  <label>Correo electrónico</label>
-                  <input
-                    type="email"
-                    required
-                    value={form.correo}
-                    onChange={(e) =>
-                      setForm({ ...form, correo: e.target.value })
-                    }
-                  />
-                </div>
-                <div className="form-field">
-                  <label>Detalles del espacio o requerimiento</label>
-                  <textarea
-                    rows="3"
-                    value={form.detalles}
-                    onChange={(e) =>
-                      setForm({ ...form, detalles: e.target.value })
-                    }
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="btn-square btn-coral"
-                  style={{ width: "100%", marginTop: "0.5rem" }}
-                >
-                  {modalServicio.boton}
-                </button>
-              </form>
-            )}
+            <FormularioCotizacion
+              servicio={modalServicio}
+              metros={metros}
+              onCerrar={cerrarModal}
+            />
           </div>
         </div>
       )}

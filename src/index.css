@@ -571,8 +571,132 @@ html {
   background-color: var(--white);
 }
 
+/* Cotizador por metro cuadrado */
+.quote-section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 6rem 3rem 0;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  scroll-margin-top: 80px;
+}
+
+.quote-section h2 {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  letter-spacing: -0.035em;
+  color: var(--navy);
+  margin-bottom: 0.75rem;
+}
+
+.quote-section p {
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.quote-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.quote-table th,
+.quote-table td {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.quote-table th:last-child,
+.quote-table td:last-child {
+  text-align: right;
+}
+
+.quote-box {
+  background-color: var(--surface);
+  border-top: 6px solid var(--coral);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.quote-box .form-field input {
+  background-color: var(--white);
+  font-size: 1.25rem;
+}
+
+.quote-total strong {
+  display: block;
+  font-size: 2.5rem;
+  color: var(--navy);
+}
+
+.quote-box button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Formulario */
+.modal-window {
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.form-field select {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  font-family: inherit;
+  font-size: 0.95rem;
+  background-color: var(--surface);
+}
+
+.form-more {
+  margin-bottom: 1.15rem;
+}
+
+.form-more summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.form-check {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.form-error {
+  color: #b91c1c;
+  margin-bottom: 0.75rem;
+}
+
+.form-note {
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 1.75rem;
+}
+
+.form-submit {
+  width: 100%;
+}
+
+.form-submit:disabled {
+  opacity: 0.6;
+}
+
 @media (max-width: 1024px) {
   .hero-inner,
+  .quote-section,
   .services-workspace {
     grid-template-columns: 1fr;
   }
@@ -608,6 +732,7 @@ html {
   .hero-inner,
   .hero-strip-inner,
   .services-section,
+  .quote-section,
   .footer-inner {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
@@ -619,5 +744,80 @@ html {
 
   .hero-strip-inner {
     grid-template-columns: 1fr;
+  }
+}
+.admin-link {
+  display: inline-flex;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  color: var(--navy);
+  order: 1;
+}
+
+.admin-link:hover {
+  border-color: var(--navy);
+}
+
+/* Contacto por WhatsApp */
+.nav-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-phone svg {
+  color: #1faa54;
+}
+
+.nav-phone:hover {
+  color: var(--navy-dark);
+}
+
+.footer-phone {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.whatsapp-flotante {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.15rem;
+  background-color: #1faa54;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(11, 18, 33, 0.28);
+}
+
+.whatsapp-flotante:hover {
+  background-color: #178a43;
+}
+
+@media (max-width: 1024px) {
+  .nav-phone span {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .whatsapp-flotante span {
+    display: none;
+  }
+
+  .whatsapp-flotante {
+    padding: 0.9rem;
+    border-radius: 50%;
   }
 }
